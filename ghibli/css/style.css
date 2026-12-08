@@ -1,0 +1,841 @@
+/* Tắt transition trong frame đầu tiên khi load trang để không bị chớp màu */
+.no-theme-transition,
+.no-theme-transition *,
+.no-theme-transition *::before,
+.no-theme-transition *::after {
+  transition: none !important;
+}
+
+/* =========================================================================
+   1. BẢNG MÀU 3 CHẾ ĐỘ THỜI GIAN STUDIO GHIBLI
+   ========================================================================= */
+:root,
+[data-theme="meadow"] {
+  --sky-top: #9ED5F0;
+  --sky-mid: #CBE8F4;
+  --sky-bottom: #F5F1DC;
+  --card-bg: rgba(254, 250, 240, 0.92);
+  --card-solid: #FEFAF0;
+  --badge-bg: rgba(254, 250, 240, 0.92);
+  --bg-subtle: #F3ECDD;
+  --text-primary: #2F362C;
+  --text-secondary: #5E6859;
+  --border-soft: #DFD5BF;
+  --accent-green: #4C7C59;
+  --accent-warm: #C46849;
+  --pill-active-bg: #E1EFE2;
+  --pill-active-text: #2F5D3D;
+  --code-bg: #F4EFE2;
+  --code-header-bg: #EAE1CE;
+  --img-filter: saturate(1.04) contrast(0.98) sepia(0.06);
+  --hill-far: #9FC49A;
+  --hill-mid: #78A878;
+  --hill-near: #55855B;
+  --cloud-fill: #FFFDF7;
+  --cloud-opacity: 0.88;
+  --window-glow: #F4E4B6;
+  --syn-keyword: #B8523A;
+  --syn-string: #3A6B4C;
+  --syn-func: #5C4D3C;
+  --syn-comment: #858071;
+  --syn-type: #7A5C32;
+  --syn-number: #C06438;
+}
+
+[data-theme="sunset"] {
+  --sky-top: #E69A7B;
+  --sky-mid: #F5C396;
+  --sky-bottom: #FCE4B8;
+  --card-bg: rgba(255, 248, 238, 0.92);
+  --card-solid: #FFF8EE;
+  --badge-bg: rgba(255, 248, 238, 0.92);
+  --bg-subtle: #F6E9D7;
+  --text-primary: #3A2A22;
+  --text-secondary: #745B4D;
+  --border-soft: #E5CFB8;
+  --accent-green: #5B7A58;
+  --accent-warm: #C2593F;
+  --pill-active-bg: #F7DFCE;
+  --pill-active-text: #8F3E28;
+  --code-bg: #F6ECDE;
+  --code-header-bg: #EEDEC9;
+  --img-filter: saturate(1.08) sepia(0.14) contrast(0.98);
+  --hill-far: #C4937A;
+  --hill-mid: #9C7A62;
+  --hill-near: #6D634E;
+  --cloud-fill: #FFEBD6;
+  --cloud-opacity: 0.82;
+  --window-glow: #FFD57A;
+  --syn-keyword: #B64932;
+  --syn-string: #4A7049;
+  --syn-func: #684534;
+  --syn-comment: #8E7565;
+  --syn-type: #8A5B2F;
+  --syn-number: #C76130;
+}
+
+[data-theme="starlight"] {
+  --sky-top: #141E36;
+  --sky-mid: #233457;
+  --sky-bottom: #334A6B;
+  --card-bg: rgba(28, 36, 54, 0.9);
+  --card-solid: #1E273B;
+  --badge-bg: rgba(24, 32, 50, 0.88);
+  --bg-subtle: #26324B;
+  --text-primary: #EAE5D6;
+  --text-secondary: #A9B5C9;
+  --border-soft: #394866;
+  --accent-green: #88C097;
+  --accent-warm: #E89C7C;
+  --pill-active-bg: #2E4548;
+  --pill-active-text: #A8DFB5;
+  --code-bg: #182032;
+  --code-header-bg: #222D44;
+  --img-filter: brightness(0.92) contrast(1.02);
+  --hill-far: #24384E;
+  --hill-mid: #1C2E3F;
+  --hill-near: #142230;
+  --cloud-fill: #4A6084;
+  --cloud-opacity: 0.32;
+  --window-glow: #FFE285;
+  --syn-keyword: #E6987A;
+  --syn-string: #94CCA2;
+  --syn-func: #E2CFA8;
+  --syn-comment: #7D8DA8;
+  --syn-type: #D4B282;
+  --syn-number: #E8A67D;
+}
+
+/* =========================================================================
+   2. NỀN TRỜI MÀU NƯỚC & TYPOGRAPHY
+   ========================================================================= */
+body {
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-bottom) 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: 'Newsreader', 'Lora', Georgia, serif;
+  transition: color 0.4s ease, background 0.6s ease;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Lớp vân giấy màu nước siêu nhẹ */
+.watercolor-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.font-serif-book { font-family: 'Newsreader', 'Lora', Georgia, serif; }
+.font-ui-ghibli { font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif; }
+.font-mono-code { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace; }
+
+.text-primary-g { color: var(--text-primary); }
+.text-secondary-g { color: var(--text-secondary); }
+.text-accent-green { color: var(--accent-green); }
+.text-accent-warm { color: var(--accent-warm); }
+.border-soft-g { border-color: var(--border-soft); }
+.bg-subtle-g { background-color: var(--bg-subtle); }
+
+/* Thẻ sổ tay màu nước chính */
+.ghibli-paper-card {
+  background-color: var(--card-bg);
+  border: 1.5px solid var(--border-soft);
+  box-shadow: 0 20px 50px -18px rgba(42, 54, 42, 0.16), 0 4px 14px rgba(0, 0, 0, 0.04);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 0.45s ease, border-color 0.45s ease, box-shadow 0.45s ease;
+}
+
+/* Ẩn thanh cuộn ngang nhưng vẫn giữ vuốt cảm ứng mượt mà trên mobile */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================================================================
+   3. KHUNG CẢNH BẦU TRỜI, MÂY TRÔI, SAO & HẠT BAY
+   ========================================================================= */
+.sky-scene {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.cloud-drift-1 {
+  animation: driftSlow 75s linear infinite;
+}
+
+.cloud-drift-2 {
+  animation: driftSlow 105s linear infinite reverse;
+}
+
+@keyframes driftSlow {
+  0% { transform: translateX(-8%); }
+  50% { transform: translateX(8%); }
+  100% { transform: translateX(-8%); }
+}
+
+.stars-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+[data-theme="starlight"] .stars-layer {
+  opacity: 1;
+}
+
+.star-dot {
+  position: absolute;
+  border-radius: 9999px;
+  background: #FFF9D6;
+  animation: twinkle 3.6s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.particles-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.float-particle {
+  position: absolute;
+  border-radius: 9999px;
+  opacity: 0;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(105vh) translateX(0) rotate(0deg); opacity: 0; }
+  15% { opacity: 0.78; }
+  85% { opacity: 0.72; }
+  100% { transform: translateY(-10vh) translateX(48px) rotate(180deg); opacity: 0; }
+}
+
+/* Khói ống khói ngôi nhà gỗ */
+.chimney-puff {
+  animation: smokeRise 5.5s ease-out infinite;
+  transform-origin: center;
+}
+
+.chimney-puff-2 {
+  animation: smokeRise 5.5s ease-out 2.6s infinite;
+  transform-origin: center;
+}
+
+@keyframes smokeRise {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  25% { opacity: 0.55; }
+  100% { opacity: 0; transform: translate(18px, -36px) scale(1.7); }
+}
+
+/* Bồ Hóng (Susuwatari) tương tác */
+.soot-sprite {
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: inline-block;
+}
+
+.soot-sprite:hover {
+  transform: translateY(-5px) scale(1.12);
+}
+
+.soot-bounce {
+  animation: sootJump 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes sootJump {
+  0% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-14px) scale(1.18) rotate(-8deg); }
+  75% { transform: translateY(-4px) scale(0.94) rotate(6deg); }
+  100% { transform: translateY(0) scale(1); }
+}
+
+/* =========================================================================
+   4. VĂN BẢN, THẺ BÀI VIẾT, CODE BLOCK & ẢNH BƯU THIẾP
+   ========================================================================= */
+.post-card {
+  padding: 1rem 1.05rem;
+  border-radius: 18px;
+  border: 1.5px solid transparent;
+  transition: background-color 0.28s ease, border-color 0.28s ease, transform 0.28s ease;
+}
+
+@media (min-width: 640px) {
+  .post-card {
+    padding: 1.2rem 1.25rem;
+    border-radius: 20px;
+  }
+}
+
+.post-card:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-soft);
+  transform: translateY(-2px);
+}
+
+.post-card:hover .post-title {
+  color: var(--accent-green);
+}
+
+.drop-cap::first-letter {
+  float: left;
+  font-family: 'Newsreader', 'Lora', Georgia, serif;
+  font-size: 3.3rem;
+  line-height: 0.82;
+  padding-top: 0.18rem;
+  padding-right: 0.6rem;
+  padding-bottom: 0.08rem;
+  font-weight: 600;
+  color: var(--accent-green);
+}
+
+@media (min-width: 640px) {
+  .drop-cap::first-letter {
+    font-size: 3.6rem;
+    padding-right: 0.65rem;
+  }
+}
+
+.prose-ghibli p {
+  font-size: 1.06rem;
+  line-height: 1.82;
+  margin-bottom: 1.35rem;
+}
+
+@media (min-width: 640px) {
+  .prose-ghibli p {
+    font-size: 1.14rem;
+    line-height: 1.84;
+    margin-bottom: 1.45rem;
+  }
+}
+
+.prose-ghibli h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-top: 2.15rem;
+  margin-bottom: 0.9rem;
+  color: var(--text-primary);
+}
+
+@media (min-width: 640px) {
+  .prose-ghibli h2 {
+    font-size: 1.48rem;
+    margin-top: 2.35rem;
+    margin-bottom: 0.95rem;
+  }
+}
+
+.prose-ghibli blockquote {
+  border-left: 3px solid var(--accent-green);
+  background-color: var(--bg-subtle);
+  padding: 1rem 1.2rem;
+  border-radius: 0 16px 16px 0;
+  margin: 1.75rem 0;
+  font-style: italic;
+  color: var(--text-secondary);
+  font-size: 1.06rem;
+  line-height: 1.75;
+}
+
+@media (min-width: 640px) {
+  .prose-ghibli blockquote {
+    padding: 1.05rem 1.35rem;
+    font-size: 1.12rem;
+  }
+}
+
+.prose-ghibli code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85em;
+  padding: 0.12rem 0.42rem;
+  border-radius: 6px;
+  background-color: var(--bg-subtle);
+  color: var(--accent-warm);
+}
+
+.code-wrapper {
+  background-color: var(--code-bg);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 16px;
+  margin: 1.7rem 0;
+  overflow: hidden;
+}
+
+.code-header {
+  background-color: var(--code-header-bg);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 0.5rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.code-wrapper pre {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  line-height: 1.66;
+  overflow-x: auto;
+  color: var(--text-primary);
+  background: transparent;
+}
+
+@media (min-width: 640px) {
+  .code-wrapper pre {
+    padding: 1.05rem 1.25rem;
+    font-size: 0.83rem;
+    line-height: 1.68;
+  }
+}
+
+.code-wrapper pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+.tok-kw { color: var(--syn-keyword); font-weight: 500; }
+.tok-str { color: var(--syn-string); }
+.tok-fn { color: var(--syn-func); font-weight: 500; }
+.tok-cm { color: var(--syn-comment); font-style: italic; }
+.tok-tp { color: var(--syn-type); }
+.tok-num { color: var(--syn-number); }
+
+.postcard-figure {
+  margin: 1.9rem 0;
+}
+
+.postcard-frame {
+  border: 1.5px solid var(--border-soft);
+  background-color: var(--card-solid);
+  padding: 0.5rem;
+  border-radius: 18px;
+  box-shadow: 0 10px 24px -12px rgba(60, 74, 58, 0.16);
+}
+
+.postcard-frame img {
+  width: 100%;
+  height: auto;
+  max-height: 370px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  filter: var(--img-filter);
+}
+
+.postcard-caption {
+  margin-top: 0.7rem;
+  text-align: center;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.leaf-ornament {
+  text-align: center;
+  color: var(--accent-green);
+  letter-spacing: 0.4em;
+  font-size: 1rem;
+  margin: 2rem 0;
+  user-select: none;
+}
+
+.fade-in {
+  animation: fadeInGhibli 0.35s ease-out forwards;
+}
+
+@keyframes fadeInGhibli {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================================================
+   5. GÓC ẢNH (MASONRY ĐA TỈ LỆ CHÂN DUNG / PHONG CẢNH)
+   ========================================================================= */
+.gallery-masonry {
+  column-count: 1;
+  column-gap: 1.5rem;
+  padding-top: 12px;
+}
+
+@media (min-width: 640px) {
+  .gallery-masonry {
+    column-count: 2;
+    column-gap: 1.6rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gallery-masonry {
+    column-count: 3;
+    column-gap: 1.75rem;
+  }
+}
+
+.gallery-card {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  margin-bottom: 1.65rem;
+  background-color: var(--card-solid);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 18px;
+  padding: 0.7rem 0.7rem 1rem 0.7rem;
+  box-shadow: 0 10px 24px -10px rgba(74, 82, 68, 0.16), 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease,
+              border-color 0.3s ease;
+  cursor: pointer;
+}
+
+.gallery-card:nth-child(odd):hover {
+  transform: translateY(-6px) rotate(-1.1deg);
+  box-shadow: 0 18px 34px -12px rgba(74, 102, 79, 0.24);
+  border-color: var(--accent-green);
+}
+
+.gallery-card:nth-child(even):hover {
+  transform: translateY(-6px) rotate(1.1deg);
+  box-shadow: 0 18px 34px -12px rgba(166, 86, 56, 0.22);
+  border-color: var(--accent-warm);
+}
+
+/* Miếng băng dính giấy (Washi Tape) nhỏ xinh dán trên góc ảnh */
+.washi-tape {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 68px;
+  height: 18px;
+  transform: translateX(-50%) rotate(-2.5deg);
+  border-radius: 3px;
+  opacity: 0.78;
+  pointer-events: none;
+  z-index: 10;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.gallery-card:nth-child(even) .washi-tape {
+  transform: translateX(-50%) rotate(2.8deg);
+}
+
+.washi-green {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(130, 179, 142, 0.72),
+    rgba(130, 179, 142, 0.72) 6px,
+    rgba(164, 205, 173, 0.72) 6px,
+    rgba(164, 205, 173, 0.72) 12px
+  );
+}
+
+.washi-warm {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(224, 152, 122, 0.72),
+    rgba(224, 152, 122, 0.72) 6px,
+    rgba(241, 187, 156, 0.72) 6px,
+    rgba(241, 187, 156, 0.72) 12px
+  );
+}
+
+.washi-gold {
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(232, 197, 120, 0.75),
+    rgba(232, 197, 120, 0.75) 6px,
+    rgba(244, 219, 158, 0.75) 6px,
+    rgba(244, 219, 158, 0.75) 12px
+  );
+}
+
+.gallery-photo-wrap {
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--bg-subtle);
+  position: relative;
+}
+
+.gallery-photo-wrap img {
+  width: 100%;
+  height: auto;
+  min-height: 150px;
+  max-height: 440px;
+  object-fit: cover;
+  display: block;
+  filter: var(--img-filter);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.gallery-card:hover .gallery-photo-wrap img {
+  transform: scale(1.04);
+}
+
+/* Badge chủ đề & nút đóng nền mờ kính tương phản rõ nét trên mọi nền sáng/tối */
+.photo-badge {
+  background-color: var(--badge-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-soft);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+}
+
+.mini-postcard {
+  position: relative;
+  background-color: var(--card-solid);
+  border: 1.5px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 0.45rem 0.45rem 0.7rem 0.45rem;
+  box-shadow: 0 8px 18px -10px rgba(74, 82, 68, 0.16);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+  cursor: pointer;
+}
+
+.mini-postcard:hover {
+  transform: translateY(-4px) rotate(-1deg);
+  border-color: var(--accent-green);
+}
+
+/* =========================================================================
+   6. POPUP & ANIMATION CHUẨN MACOS QUICK LOOK / SEQUOIA SPRING
+   ========================================================================= */
+.ghibli-modal-shell {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 0.24s;
+}
+
+.ghibli-modal-shell.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  transition: visibility 0s linear 0s;
+}
+
+.ghibli-modal-shell.is-closing {
+  visibility: visible;
+  pointer-events: none;
+  transition: visibility 0s linear 0.24s;
+}
+
+/* Lớp nền mờ kính tách riêng để fade mượt không giật khung hình */
+.ghibli-modal-backdrop-layer {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 20, 26, 0.74);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.ghibli-modal-shell.is-open .ghibli-modal-backdrop-layer {
+  opacity: 1;
+  transition: opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ghibli-modal-shell.is-closing .ghibli-modal-backdrop-layer {
+  opacity: 0;
+  transition: opacity 0.22s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Cửa sổ macOS Quick Look phóng mở từ độ lệch tâm (--from-x, --from-y) */
+.macos-window {
+  position: relative;
+  z-index: 10;
+  opacity: 0;
+  transform: translate3d(var(--from-x, 0px), var(--from-y, 16px), 0) scale(0.92);
+  will-change: transform, opacity;
+  transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1),
+              opacity 0.18s ease-in;
+}
+
+.ghibli-modal-shell.is-open .macos-window {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ghibli-modal-shell.is-closing .macos-window {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(0.94);
+  transition: transform 0.22s cubic-bezier(0.32, 0.72, 0, 1),
+              opacity 0.18s ease-in;
+}
+
+/* Kích thước chuẩn viewport động (dvh kèm fallback vh) cho Lightbox đa thiết bị */
+.lightbox-window-sizing {
+  height: 92vh;
+  height: 92dvh;
+  max-height: 92vh;
+  max-height: 92dvh;
+}
+
+.lightbox-stage-sizing {
+  height: 38vh;
+  height: 38dvh;
+  min-height: 210px;
+  max-height: 330px;
+}
+
+@media (min-width: 640px) {
+  .lightbox-stage-sizing {
+    height: 44vh;
+    height: 44dvh;
+    max-height: 420px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lightbox-window-sizing {
+    height: 84vh;
+    height: 84dvh;
+    max-height: 780px;
+  }
+
+  .lightbox-stage-sizing {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    flex: 1 1 0%;
+  }
+}
+
+/* Kích thước chuẩn viewport động cho Modal Đăng ảnh mới */
+.upload-window-sizing {
+  max-height: 90vh;
+  max-height: 90dvh;
+}
+
+/* Hiệu ứng chuyển ảnh trong Lightbox (trượt nhẹ ±16px + fade mượt 240ms) */
+#lb-img {
+  will-change: transform, opacity;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Thanh cuộn tinh tế cho panel nội dung bên trong modal */
+.ghibli-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.ghibli-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ghibli-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ghibli-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-soft);
+  border-radius: 9999px;
+}
+
+.ghibli-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-secondary);
+}
+
+/* Sân khấu trưng bày ảnh tối ấm giúp bức ảnh có chiều sâu & khoảng thở đều 4 phía */
+.lightbox-stage {
+  background: radial-gradient(circle at center, #232830 0%, #13161B 100%);
+  touch-action: pan-y;
+}
+
+.lightbox-nav-btn {
+  background: rgba(255, 253, 248, 0.14);
+  border: 1px solid rgba(255, 253, 248, 0.22);
+  color: #F7F4EC;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.lightbox-nav-btn:hover {
+  background: rgba(255, 253, 248, 0.24);
+  border-color: rgba(255, 253, 248, 0.44);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.lightbox-nav-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* Trạng thái nút thả tim tương phản rõ ràng */
+.like-btn-active {
+  background-color: rgba(196, 104, 73, 0.14) !important;
+  border-color: rgba(196, 104, 73, 0.45) !important;
+  color: #C45842 !important;
+}
+
+.drop-zone-active {
+  border-color: var(--accent-green) !important;
+  background-color: var(--pill-active-bg) !important;
+}
+
+/* Tôn trọng cài đặt giảm chuyển động của người dùng */
+@media (prefers-reduced-motion: reduce) {
+  .cloud-drift-1,
+  .cloud-drift-2,
+  .star-dot,
+  .float-particle,
+  .chimney-puff,
+  .chimney-puff-2,
+  .fade-in {
+    animation: none !important;
+  }
+
+  .macos-window,
+  .ghibli-modal-shell.is-open .macos-window,
+  .ghibli-modal-shell.is-closing .macos-window,
+  .ghibli-modal-backdrop-layer,
+  #lb-img {
+    transition-duration: 0.08s !important;
+    transform: none !important;
+  }
+}

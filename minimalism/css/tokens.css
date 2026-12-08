@@ -1,0 +1,129 @@
+/* =========================================================================
+   MINIMALISM DESIGN TOKENS
+   Three-layer system: Motion/Layer -> Semantic Palette -> Component Tokens
+   Themes: antique (default), ivory, dark
+   ========================================================================= */
+
+:root {
+  /* Motion & Easing */
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-fast: 180ms;
+  --duration-base: 280ms;
+  --duration-theme: 380ms;
+
+  /* Z-index layers */
+  --z-grain: 50;
+  --z-progress: 60;
+  --z-lightbox: 70;
+  --z-upload: 75;
+  --z-toast: 85;
+}
+
+/* Anti-FOUC: suppress transitions during initial paint */
+.no-theme-transition,
+.no-theme-transition *,
+.no-theme-transition *::before,
+.no-theme-transition *::after {
+  transition: none !important;
+}
+
+/* 1. Giấy cổ (Antique Parchment — Default) */
+:root,
+[data-theme="antique"] {
+  --bg-paper: #EFE6D5;
+  --bg-elevated: #F6EFE2;
+  --bg-subtle: #E6DCC8;
+  --bg-hover: #E0D4BC;
+  --text-primary: #2A2118;
+  --text-secondary: #5E5142;
+  --text-muted: #6E6050;
+  --border-hairline: #D8CCB8;
+  --border-strong: #BEAF96;
+  --accent-color: #8B3A2B;
+  --accent-hover: #702D20;
+  --accent-soft: rgba(139, 58, 43, 0.10);
+  --accent-border: rgba(139, 58, 43, 0.36);
+  --accent-on: #FAF5EC;
+  --code-bg: #E6DCC8;
+  --code-header-bg: #DFD3BC;
+  --badge-bg: rgba(246, 239, 226, 0.92);
+  --vignette-shadow: inset 0 0 90px rgba(107, 93, 77, 0.08);
+  --card-shadow: 0 1px 2px rgba(42, 33, 24, 0.05);
+  --card-shadow-hover: 0 14px 30px -14px rgba(42, 33, 24, 0.18);
+  --img-filter: sepia(0.16) contrast(0.98);
+
+  /* Syntax Highlighting */
+  --syn-keyword: #8B3A2B;
+  --syn-string: #34543A;
+  --syn-func: #5C4033;
+  --syn-comment: #6E6050;
+  --syn-type: #7A5230;
+  --syn-number: #9E472A;
+}
+
+/* 2. Giấy ngà (Ivory Paper) */
+[data-theme="ivory"] {
+  --bg-paper: #FAF9F6;
+  --bg-elevated: #FFFFFF;
+  --bg-subtle: #F2EFE9;
+  --bg-hover: #EAE5DC;
+  --text-primary: #1C1B18;
+  --text-secondary: #5A564F;
+  --text-muted: #6C675E;
+  --border-hairline: #E6E2D8;
+  --border-strong: #CCC6B8;
+  --accent-color: #8B3A2B;
+  --accent-hover: #702D20;
+  --accent-soft: rgba(139, 58, 43, 0.08);
+  --accent-border: rgba(139, 58, 43, 0.34);
+  --accent-on: #FFFFFF;
+  --code-bg: #F2EFE9;
+  --code-header-bg: #EAE5DC;
+  --badge-bg: rgba(255, 255, 255, 0.92);
+  --vignette-shadow: none;
+  --card-shadow: 0 1px 2px rgba(28, 27, 24, 0.04);
+  --card-shadow-hover: 0 14px 30px -14px rgba(28, 27, 24, 0.12);
+  --img-filter: sepia(0.06) contrast(0.99);
+
+  /* Syntax Highlighting */
+  --syn-keyword: #8B3A2B;
+  --syn-string: #2D5A3C;
+  --syn-func: #4A3B32;
+  --syn-comment: #726C64;
+  --syn-type: #7A5230;
+  --syn-number: #A34828;
+}
+
+/* 3. Đêm — Ánh đèn dầu (Warm Oil-Lamp Dark) */
+[data-theme="dark"] {
+  --bg-paper: #181715;
+  --bg-elevated: #22201D;
+  --bg-subtle: #201E1C;
+  --bg-hover: #2A2724;
+  --text-primary: #E8E3DA;
+  --text-secondary: #A69E92;
+  --text-muted: #8E867A;
+  --border-hairline: #2E2B27;
+  --border-strong: #46413B;
+  --accent-color: #D4856C;
+  --accent-hover: #E19881;
+  --accent-soft: rgba(212, 133, 108, 0.14);
+  --accent-border: rgba(212, 133, 108, 0.42);
+  --accent-on: #181715;
+  --code-bg: #201E1C;
+  --code-header-bg: #272421;
+  --badge-bg: rgba(24, 23, 21, 0.88);
+  --vignette-shadow: inset 0 0 90px rgba(0, 0, 0, 0.42);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --card-shadow-hover: 0 16px 34px -14px rgba(0, 0, 0, 0.55);
+  --img-filter: sepia(0.08) brightness(0.92) contrast(1.02);
+
+  /* Syntax Highlighting */
+  --syn-keyword: #D88A70;
+  --syn-string: #93B89A;
+  --syn-func: #DBC6A8;
+  --syn-comment: #8E877C;
+  --syn-type: #CCA97C;
+  --syn-number: #E0997C;
+}

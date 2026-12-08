@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="meadow">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ghi Chép Bên Hiên — Blog Phong Cách Studio Ghibli</title>
+  <!-- Áp dụng chế độ thời gian đồng bộ TRƯỚC khi trình duyệt vẽ giao diện để chống nhấp nháy (FOUC) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('ghibli-blog-theme');
+        if (saved === 'meadow' || saved === 'sunset' || saved === 'starlight') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+      document.documentElement.classList.add('no-theme-transition');
+    })();
+  </script>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Newsreader & Lora (Serif văn chương), Quicksand (UI tròn mềm Ghibli), JetBrains Mono (Code & EXIF) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Quicksand:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-700/20">
+  <!-- Lớp vân giấy màu nước -->
+  <div class="watercolor-grain" aria-hidden="true"></div>
+
+  <!-- Khung cảnh bầu trời & mây tích Ghibli vẽ bằng SVG -->
+  <div class="sky-scene" aria-hidden="true">
+    <svg class="w-full h-64 sm:h-80" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMin slice">
+      <g class="cloud-drift-1" style="fill: var(--cloud-fill); opacity: var(--cloud-opacity); transition: fill 0.6s ease, opacity 0.6s ease;">
+        <path d="M90 140 C90 105, 130 88, 162 102 C178 72, 226 68, 250 94 C282 88, 314 112, 310 140 Z" />
+        <path d="M980 115 C980 78, 1025 60, 1062 76 C1085 40, 1152 38, 1180 70 C1218 65, 1255 90, 1252 118 Z" />
+      </g>
+      <g class="cloud-drift-2" style="fill: var(--cloud-fill); opacity: calc(var(--cloud-opacity) * 0.75); transition: fill 0.6s ease, opacity 0.6s ease;">
+        <path d="M510 175 C510 145, 545 130, 574 142 C594 112, 646 110, 670 136 C702 132, 728 152, 725 175 Z" />
+        <path d="M1260 205 C1260 180, 1292 168, 1318 178 C1336 154, 1380 152, 1398 174 C1422 172, 1440 188, 1438 205 Z" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Lớp sao lấp lánh (hiện ở chế độ Đêm sao) -->
+  <div id="stars-layer" class="stars-layer" aria-hidden="true"></div>
+
+  <!-- Lớp hạt bay tự nhiên (Bồ công anh / Lá vàng / Đom đóm) -->
+  <div id="particles-layer" class="particles-layer" aria-hidden="true"></div>
+
+  <!-- KHUNG CHỨA CHÍNH (TỐI ƯU LỀ RỘNG RÃI CHO MOBILE 320px–440px VÀ MỞ RỘNG ĐẸP TRÊN DESKTOP) -->
+  <div id="main-container" class="w-full max-w-[760px] mx-auto px-2.5 sm:px-6 pt-4 sm:pt-11 pb-10 sm:pb-12 flex-grow flex flex-col relative z-10 transition-[max-width] duration-500 ease-out">
+
+    <!-- THẺ SỔ TAY MÀU NƯỚC BO GÓC MỀM -->
+    <div class="ghibli-paper-card px-4 sm:px-9 md:px-10 pt-5 sm:pt-8 pb-9 sm:pb-12 rounded-[22px] sm:rounded-[28px] flex-grow flex flex-col">
+
+      <!-- HEADER GHIBLI TỐI ƯU ĐA THIẾT BỊ (320px -> 1440px+) -->
+      <header class="pb-4 sm:pb-6 border-b border-soft-g">
+        <div class="flex flex-col gap-3.5 sm:gap-5">
+          <!-- Hàng 1: Brand & Bộ chuyển 3 chế độ thời gian (iOS Segmented Control trên mobile) -->
+          <div class="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
+            <a
+              href="#home"
+              onclick="navigateTo('home'); return false;"
+              class="group inline-flex items-center gap-2.5 min-w-0 self-start"
+            >
+              <span class="w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-2xl bg-subtle-g border border-soft-g flex items-center justify-center text-base sm:text-lg shadow-sm group-hover:rotate-6 transition-transform" aria-hidden="true">
+                🌿
+              </span>
+              <span class="font-serif-book text-[21px] sm:text-[26px] font-semibold italic tracking-tight text-primary-g group-hover:text-accent-green transition-colors whitespace-nowrap">
+                Ghi chép bên hiên
+              </span>
+            </a>
+
+            <!-- Bộ chuyển 3 chế độ thời gian kiểu iOS Segmented Control: 3 cột đều 100% trên mobile, gọn trên sm+ -->
+            <div
+              class="grid grid-cols-3 w-full sm:inline-flex sm:w-auto items-center gap-1 p-1 rounded-full border border-soft-g bg-subtle-g font-ui-ghibli font-bold"
+              role="group"
+              aria-label="Chế độ thời gian Ghibli"
+            >
+              <button
+                type="button"
+                onclick="setTheme('meadow')"
+                id="btn-meadow"
+                class="theme-btn whitespace-nowrap justify-center px-1.5 sm:px-2.5 py-1.5 sm:py-1 text-[11px] min-[390px]:text-xs rounded-full transition-all duration-200 flex items-center gap-1"
+                title="Nắng sớm trên đồng cỏ"
+              >
+                <span aria-hidden="true">☀️</span>
+                <span>Nắng sớm</span>
+              </button>
+              <button
+                type="button"
+                onclick="setTheme('sunset')"
+                id="btn-sunset"
+                class="theme-btn whitespace-nowrap justify-center px-1.5 sm:px-2.5 py-1.5 sm:py-1 text-[11px] min-[390px]:text-xs rounded-full transition-all duration-200 flex items-center gap-1"
+                title="Hoàng hôn cam đào"
+              >
+                <span aria-hidden="true">🌇</span>
+                <span>Hoàng hôn</span>
+              </button>
+              <button
+                type="button"
+                onclick="setTheme('starlight')"
+                id="btn-starlight"
+                class="theme-btn whitespace-nowrap justify-center px-1.5 sm:px-2.5 py-1.5 sm:py-1 text-[11px] min-[390px]:text-xs rounded-full transition-all duration-200 flex items-center gap-1"
+                title="Đêm sao & đom đóm"
+              >
+                <span aria-hidden="true">🌙</span>
+                <span>Đêm sao</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Hàng 2: Thanh điều hướng 4 mục luôn nằm gọn 1 hàng, không rớt dòng trên 320px / iPhone SE -->
+          <nav class="font-ui-ghibli flex flex-nowrap items-center justify-between sm:justify-start gap-1 sm:gap-2 overflow-x-auto no-scrollbar -mx-1 px-1 py-0.5 text-secondary-g" aria-label="Điều hướng chính">
+            <a
+              href="#home"
+              id="nav-home"
+              onclick="navigateTo('home'); return false;"
+              class="nav-item whitespace-nowrap shrink-0 text-[13px] sm:text-[14px] px-2.5 min-[400px]:px-3 sm:px-3.5 py-1.5 rounded-full transition-all font-semibold hover:text-primary-g"
+            >
+              Bài viết
+            </a>
+            <a
+              href="#photos"
+              id="nav-photos"
+              onclick="navigateTo('photos'); return false;"
+              class="nav-item whitespace-nowrap shrink-0 text-[13px] sm:text-[14px] px-2.5 min-[400px]:px-3 sm:px-3.5 py-1.5 rounded-full transition-all font-semibold hover:text-primary-g inline-flex items-center gap-1.5"
+            >
+              <svg class="hidden min-[360px]:inline-block w-3.5 h-3.5 shrink-0 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+              <span>Góc ảnh</span>
+            </a>
+            <a
+              href="#archive"
+              id="nav-archive"
+              onclick="navigateTo('archive'); return false;"
+              class="nav-item whitespace-nowrap shrink-0 text-[13px] sm:text-[14px] px-2.5 min-[400px]:px-3 sm:px-3.5 py-1.5 rounded-full transition-all font-semibold hover:text-primary-g"
+            >
+              Lưu trữ
+            </a>
+            <a
+              href="#about"
+              id="nav-about"
+              onclick="navigateTo('about'); return false;"
+              class="nav-item whitespace-nowrap shrink-0 text-[13px] sm:text-[14px] px-2.5 min-[400px]:px-3 sm:px-3.5 py-1.5 rounded-full transition-all font-semibold hover:text-primary-g"
+            >
+              Giới thiệu
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <!-- KHU VỰC NỘI DUNG CHÍNH -->
+      <main id="app-content" class="flex-grow pt-6 sm:pt-9"></main>
+
+      <!-- FOOTER KÈM 3 CHÚ BỒ HÓNG TƯƠNG TÁC -->
+      <footer class="mt-12 sm:mt-14 pt-6 sm:pt-7 border-t border-soft-g font-ui-ghibli text-xs text-secondary-g flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <p class="font-semibold text-primary-g">© 2026 Ghi chép bên hiên · Vẽ bằng màu nước & nắng gió.</p>
+          <p class="mt-1 text-[11px] opacity-80">Mẹo nhỏ: thử chạm vào các chú Bồ Hóng bên cạnh nhé!</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <!-- 3 chú Bồ Hóng (Susuwatari) lấp ló -->
+          <div class="flex items-center gap-1.5" aria-label="Các chú Bồ Hóng Ghibli">
+            <button
+              type="button"
+              onclick="pokeSootSprite(this, 0)"
+              class="soot-sprite focus:outline-none p-1"
+              title="Chạm vào chú Bồ Hóng nhỏ"
+              aria-label="Chú Bồ Hóng 1"
+            >
+              <svg width="26" height="26" viewBox="0 0 36 36">
+                <g fill="#262523">
+                  <circle cx="18" cy="18" r="11" />
+                  <path d="M18 4 L20 9 L16 9 Z M18 32 L20 27 L16 27 Z M4 18 L9 20 L9 16 Z M32 18 L27 20 L27 16 Z M8 8 L12 11 L10 13 Z M28 8 L24 11 L26 13 Z M8 28 L12 25 L10 23 Z M28 28 L24 25 L26 23 Z" />
+                </g>
+                <circle cx="14.5" cy="17" r="3" fill="#FFFDF7" />
+                <circle cx="21.5" cy="17" r="3" fill="#FFFDF7" />
+                <circle cx="15.2" cy="17" r="1.2" fill="#181715" />
+                <circle cx="22.2" cy="17" r="1.2" fill="#181715" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onclick="pokeSootSprite(this, 1)"
+              class="soot-sprite focus:outline-none p-1"
+              title="Chạm vào chú Bồ Hóng mang kẹo sao"
+              aria-label="Chú Bồ Hóng 2"
+            >
+              <svg width="24" height="24" viewBox="0 0 36 36">
+                <g fill="#262523">
+                  <circle cx="18" cy="19" r="10" />
+                  <path d="M18 6 L20 11 L16 11 Z M18 32 L20 27 L16 27 Z M6 19 L11 21 L11 17 Z M30 19 L25 21 L25 17 Z" />
+                </g>
+                <circle cx="15" cy="18" r="2.8" fill="#FFFDF7" />
+                <circle cx="21" cy="18" r="2.8" fill="#FFFDF7" />
+                <circle cx="15" cy="18" r="1.1" fill="#181715" />
+                <circle cx="21" cy="18" r="1.1" fill="#181715" />
+                <polygon points="29,7 30.5,10 34,10.5 31.3,12.7 32,16 29,14.2 26,16 26.7,12.7 24,10.5 27.5,10" fill="#F2C864" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onclick="pokeSootSprite(this, 2)"
+              class="soot-sprite focus:outline-none p-1"
+              title="Chạm vào chú Bồ Hóng ham đọc"
+              aria-label="Chú Bồ Hóng 3"
+            >
+              <svg width="22" height="22" viewBox="0 0 36 36">
+                <g fill="#262523">
+                  <circle cx="18" cy="18" r="9.5" />
+                  <path d="M18 6 L19.5 10 L16.5 10 Z M18 30 L19.5 26 L16.5 26 Z M6 18 L10 19.5 L10 16.5 Z M30 18 L26 19.5 L26 16.5 Z" />
+                </g>
+                <circle cx="15" cy="17.5" r="2.6" fill="#FFFDF7" />
+                <circle cx="21" cy="17.5" r="2.6" fill="#FFFDF7" />
+                <circle cx="14.5" cy="17.5" r="1" fill="#181715" />
+                <circle cx="20.5" cy="17.5" r="1" fill="#181715" />
+              </svg>
+            </button>
+          </div>
+
+          <a href="#rss" onclick="showToast('Đã sao chép liên kết RSS Feed 🌿'); return false;" class="hover:text-primary-g underline underline-offset-4 transition-colors font-semibold">
+            RSS
+          </a>
+          <a href="#email" onclick="showToast('Hộp thư: thu@ghichepbenhien.vn ✉️'); return false;" class="hover:text-primary-g underline underline-offset-4 transition-colors font-semibold">
+            Thư tín
+          </a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- KHUNG CẢNH ĐỒI CỎ, CÂY CỔ THỤ & NGÔI NHÀ GỖ VẼ TAY Ở CHÂN TRANG -->
+  <div class="w-full relative z-10 pointer-events-none -mt-6 overflow-hidden" aria-hidden="true">
+    <svg class="w-full h-32 sm:h-48 block" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice">
+      <!-- Đồi xa -->
+      <path d="M0 155 Q 260 85 540 135 T 1120 120 Q 1300 98 1440 135 L1440 220 L0 220 Z" style="fill: var(--hill-far); transition: fill 0.6s ease;" />
+      <!-- Đồi giữa -->
+      <path d="M0 175 Q 340 115 720 160 T 1440 150 L1440 220 L0 220 Z" style="fill: var(--hill-mid); transition: fill 0.6s ease;" />
+      <!-- Tán cây cổ thụ bên trái -->
+      <g transform="translate(185, 92)">
+        <rect x="26" y="42" width="11" height="36" rx="4" fill="#634B3A" />
+        <circle cx="32" cy="34" r="28" fill="#46724D" />
+        <circle cx="14" cy="40" r="19" fill="#538259" />
+        <circle cx="50" cy="41" r="18" fill="#3D6544" />
+      </g>
+      <!-- Ngôi nhà gỗ nhỏ nhả khói bên phải -->
+      <g transform="translate(1070, 96)">
+        <!-- Khói bay từ ống khói -->
+        <circle class="chimney-puff" cx="62" cy="4" r="6" fill="#FFFDF7" opacity="0.5" />
+        <circle class="chimney-puff-2" cx="66" cy="2" r="5" fill="#FFFDF7" opacity="0.45" />
+        <!-- Ống khói -->
+        <rect x="57" y="10" width="10" height="22" rx="2" fill="#8C5947" />
+        <!-- Thân nhà -->
+        <rect x="14" y="34" width="60" height="42" rx="3" fill="#F2E4CC" />
+        <!-- Mái ngói đỏ đất -->
+        <polygon points="6,38 44,10 82,38" fill="#B85B43" />
+        <!-- Cửa chính -->
+        <rect x="24" y="51" width="14" height="25" rx="2" fill="#78523A" />
+        <!-- Cửa sổ phát sáng vàng ấm -->
+        <rect x="46" y="47" width="18" height="16" rx="3" style="fill: var(--window-glow); transition: fill 0.6s ease;" stroke="#78523A" stroke-width="2" />
+        <line x1="55" y1="47" x2="55" y2="63" stroke="#78523A" stroke-width="1.5" />
+        <line x1="46" y1="55" x2="64" y2="55" stroke="#78523A" stroke-width="1.5" />
+      </g>
+      <!-- Đồi gần nhất -->
+      <path d="M0 190 Q 380 150 780 185 T 1440 175 L1440 220 L0 220 Z" style="fill: var(--hill-near); transition: fill 0.6s ease;" />
+    </svg>
+  </div>
+
+  <!-- THÔNG BÁO TOAST DỄ THƯƠNG -->
+  <div
+    id="toast"
+    class="fixed bottom-5 right-4 sm:bottom-6 sm:right-7 z-[85] max-w-[calc(100vw-2rem)] font-ui-ghibli text-xs sm:text-[13px] font-semibold px-4 py-3 rounded-2xl border border-soft-g bg-[var(--card-solid)] text-primary-g shadow-lg opacity-0 translate-y-2 pointer-events-none transition-all duration-300 flex items-center gap-2"
+  ></div>
+
+  <!-- =========================================================================
+       LIGHTBOX XEM ẢNH PHÓNG TO (ĐA THIẾT BỊ + MACOS QUICK LOOK SPRING)
+       ========================================================================= -->
+  <div
+    id="photo-lightbox"
+    class="ghibli-modal-shell z-[70] p-2.5 sm:p-5 lg:p-8"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label="Xem ảnh phóng to"
+  >
+    <!-- Lớp backdrop mờ kính tách riêng để fade mượt chuẩn Apple -->
+    <div class="ghibli-modal-backdrop-layer" onclick="closeLightbox()" aria-hidden="true"></div>
+
+    <!-- Khung cửa sổ chính: 92dvh trên mobile/tablet, 84dvh (max 780px) trên laptop/desktop -->
+    <div
+      id="photo-lightbox-window"
+      class="macos-window lightbox-window-sizing w-full max-w-[1160px] flex flex-col lg:flex-row overflow-hidden rounded-2xl sm:rounded-3xl border-[1.5px] border-soft-g bg-[var(--card-solid)] shadow-2xl"
+    >
+      <!-- Nút đóng góc trên phải luôn rõ nét & dễ chạm trên màn hình cảm ứng -->
+      <button
+        type="button"
+        onclick="closeLightbox()"
+        class="photo-badge absolute top-3 right-3 sm:top-3.5 sm:right-3.5 z-30 w-9 h-9 rounded-full text-secondary-g hover:text-primary-g hover:border-[var(--accent-warm)] flex items-center justify-center transition-all hover:scale-105 active:scale-95"
+        title="Đóng (Esc)"
+        aria-label="Đóng hộp xem ảnh"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- SÂN KHẤU ẢNH TỐI ẤM: KHOẢNG THỞ ĐỀU 4 PHÍA, KHÔNG LẸM MÉP TRÊN/DƯỚI, HỖ TRỢ VUỐT CẢM ỨNG -->
+      <div
+        id="lb-stage"
+        class="lightbox-stage lightbox-stage-sizing relative shrink-0 min-w-0 flex items-center justify-center p-4 pb-10 sm:p-7 sm:pb-11 lg:p-10 select-none overflow-hidden"
+      >
+        <!-- Nút chuyển ảnh trước -->
+        <button
+          type="button"
+          onclick="navigateLightbox(-1)"
+          class="lightbox-nav-btn absolute left-2.5 sm:left-4 lg:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center"
+          title="Ảnh trước (←)"
+          aria-label="Ảnh trước"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <!-- Khung bọc ảnh đảm bảo object-contain luôn nằm gọn 100% trong vùng padding -->
+        <div class="w-full h-full flex items-center justify-center min-w-0 min-h-0 px-7 sm:px-9 lg:px-10">
+          <img
+            id="lb-img"
+            src=""
+            alt=""
+            class="max-w-full max-h-full w-auto h-auto object-contain rounded-xl shadow-[0_18px_46px_rgba(0,0,0,0.48)]"
+          />
+        </div>
+
+        <!-- Nút chuyển ảnh sau -->
+        <button
+          type="button"
+          onclick="navigateLightbox(1)"
+          class="lightbox-nav-btn absolute right-2.5 sm:right-4 lg:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center"
+          title="Ảnh sau (→)"
+          aria-label="Ảnh sau"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <!-- Chỉ số thứ tự ảnh tinh tế sát mép dưới sân khấu, không che chủ thể -->
+        <span
+          id="lb-counter"
+          class="absolute bottom-2.5 sm:bottom-3.5 left-1/2 -translate-x-1/2 font-mono-code text-[11px] tracking-wider px-3 py-0.5 sm:py-1 rounded-full bg-black/50 border border-white/15 text-white/90 backdrop-blur-md pointer-events-none"
+        ></span>
+      </div>
+
+      <!-- BẢNG NỘI DUNG & EXIF: CUỘN MƯỢT ĐỘC LẬP + GHIM THANH THAO TÁC DƯỚI ĐÁY -->
+      <aside class="flex-1 min-h-0 flex flex-col lg:flex-none lg:w-[390px] xl:w-[430px] lg:h-full bg-[var(--card-solid)] border-t lg:border-t-0 lg:border-l border-soft-g">
+        <!-- Phần nội dung cuộn mượt trên mọi kích thước màn hình -->
+        <div id="lb-scroll-body" class="flex-1 min-h-0 overflow-y-auto ghibli-scroll overscroll-contain p-5 sm:p-7 lg:pt-8 lg:pr-12">
+          <!-- Meta: Chủ đề & Ngày chụp -->
+          <div class="font-ui-ghibli text-xs font-semibold text-secondary-g flex flex-wrap items-center gap-2 mb-2.5 sm:mb-3">
+            <span id="lb-category" class="px-2.5 py-0.5 rounded-full bg-[var(--pill-active-bg)] text-[var(--pill-active-text)]"></span>
+            <span class="opacity-45">·</span>
+            <span id="lb-date"></span>
+          </div>
+
+          <!-- Tiêu đề bức ảnh -->
+          <h3 id="lb-title" class="font-serif-book text-[22px] sm:text-[26px] font-semibold text-primary-g leading-snug mb-2"></h3>
+
+          <!-- Địa điểm với icon SVG đồng bộ -->
+          <div class="font-ui-ghibli text-xs font-semibold text-secondary-g inline-flex items-center gap-1.5 mb-4 sm:mb-5">
+            <svg class="w-3.5 h-3.5 text-accent-green shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span id="lb-location"></span>
+          </div>
+
+          <!-- Câu chuyện sau bức ảnh -->
+          <p id="lb-story" class="font-serif-book text-[15.5px] sm:text-[16px] leading-[1.78] text-secondary-g italic mb-6 sm:mb-7"></p>
+
+          <!-- Khối EXIF tối giản chuẩn tạp chí -->
+          <div class="pt-5 border-t border-soft-g pb-2">
+            <div class="font-ui-ghibli text-[11px] font-bold uppercase tracking-widest text-secondary-g mb-4 flex items-center gap-2">
+              <svg class="w-3.5 h-3.5 text-accent-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+              <span>Thông số kỹ thuật (EXIF)</span>
+            </div>
+            <dl id="lb-exif-grid" class="grid grid-cols-2 gap-x-5 gap-y-3.5"></dl>
+          </div>
+        </div>
+
+        <!-- Thanh thao tác ghim gọn gàng ở đáy hộp thoại -->
+        <div class="shrink-0 px-5 sm:px-7 py-3.5 sm:py-4 border-t border-soft-g bg-subtle-g/70 flex flex-wrap items-center justify-between gap-2.5 font-ui-ghibli text-xs font-bold">
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="lb-like-btn"
+              onclick="toggleLikeCurrentPhoto()"
+              class="px-3.5 py-2 rounded-full border border-soft-g bg-[var(--card-solid)] text-primary-g hover:border-[var(--accent-warm)] transition-all inline-flex items-center gap-1.5"
+            >
+              <span id="lb-like-icon" class="inline-flex items-center"></span>
+              <span id="lb-like-count">0</span>
+            </button>
+            <button
+              type="button"
+              onclick="shareCurrentPhoto()"
+              class="px-3.5 py-2 rounded-full border border-soft-g bg-[var(--card-solid)] text-primary-g hover:border-[var(--accent-green)] hover:text-accent-green transition-all inline-flex items-center gap-1.5"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+              <span>Chia sẻ</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="lb-delete-btn"
+            onclick="requestDeleteCurrentPhoto()"
+            class="hidden px-3 py-2 rounded-full border border-soft-g bg-[var(--card-solid)] text-accent-warm hover:border-[var(--accent-warm)] transition-all inline-flex items-center gap-1.5"
+            title="Xóa ảnh bạn đã đăng"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6"></path>
+              <path d="M14 11v6"></path>
+            </svg>
+            <span id="lb-delete-label">Xóa ảnh</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL "+ ĐĂNG ẢNH MỚI" (HEADER & FOOTER GHIM CỐ ĐỊNH, FORM CUỘN MƯỢT)
+       ========================================================================= -->
+  <div
+    id="upload-modal"
+    class="ghibli-modal-shell z-[75] p-3 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label="Đăng ảnh mới vào Góc ảnh"
+  >
+    <!-- Lớp backdrop mờ kính tách riêng -->
+    <div class="ghibli-modal-backdrop-layer" onclick="closeUploadModal()" aria-hidden="true"></div>
+
+    <div
+      id="upload-modal-window"
+      class="macos-window upload-window-sizing w-full max-w-[600px] flex flex-col overflow-hidden rounded-2xl sm:rounded-3xl border-[1.5px] border-soft-g bg-[var(--card-solid)] shadow-2xl"
+    >
+      <!-- Header ghim cố định -->
+      <div class="shrink-0 flex items-center justify-between gap-4 px-5 sm:px-7 py-4 sm:py-5 border-b border-soft-g bg-[var(--card-solid)]">
+        <div class="min-w-0">
+          <h3 class="font-serif-book text-xl sm:text-2xl font-semibold text-primary-g truncate">Đăng bức ảnh mới</h3>
+          <p class="font-ui-ghibli text-xs text-secondary-g mt-0.5">Lưu giữ một khoảnh khắc đẹp vào cuốn album Ghibli của bạn.</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeUploadModal()"
+          class="shrink-0 w-9 h-9 rounded-full bg-subtle-g border border-soft-g text-secondary-g hover:text-accent-warm flex items-center justify-center transition-all hover:scale-105 active:scale-95"
+          aria-label="Đóng cửa sổ đăng ảnh"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Thân form cuộn mượt độc lập -->
+      <div class="flex-1 min-h-0 overflow-y-auto ghibli-scroll overscroll-contain px-5 sm:px-7 py-5">
+        <form id="upload-photo-form" onsubmit="submitNewPhoto(event)" class="space-y-4 font-ui-ghibli text-sm">
+          <div>
+            <label class="block text-xs font-bold text-secondary-g mb-1.5">1. Chọn ảnh từ máy tính hoặc dán đường dẫn URL</label>
+            <div
+              id="upload-drop-zone"
+              onclick="document.getElementById('upload-file-input').click()"
+              class="border-2 border-dashed border-soft-g rounded-2xl p-4 text-center bg-subtle-g cursor-pointer hover:border-accent-green transition-all"
+            >
+              <input
+                type="file"
+                id="upload-file-input"
+                accept="image/*"
+                class="hidden"
+                onchange="handleFileSelect(event)"
+              />
+              <div id="upload-preview-empty" class="py-3">
+                <div class="text-2xl mb-1">🖼️</div>
+                <p class="text-xs font-bold text-primary-g">Kéo thả ảnh vào đây hoặc nhấn để chọn tệp</p>
+                <p class="text-[11px] text-secondary-g mt-0.5">Hỗ trợ JPG, PNG, WebP (tự động nén gọn nhẹ)</p>
+              </div>
+              <div id="upload-preview-wrap" class="hidden relative">
+                <img id="upload-preview-img" src="" alt="Xem trước ảnh" class="max-h-48 mx-auto rounded-xl object-cover border border-soft-g shadow-sm" />
+                <span class="inline-block mt-2 text-[11px] font-semibold text-accent-green">Nhấn để đổi ảnh khác</span>
+              </div>
+            </div>
+
+            <div class="mt-2.5 flex items-center gap-2">
+              <span class="text-[11px] font-bold text-secondary-g shrink-0">Hoặc URL:</span>
+              <input
+                type="url"
+                id="upload-url-input"
+                oninput="handleUrlPreview(this.value)"
+                placeholder="https://images.unsplash.com/..."
+                class="w-full px-3 py-1.5 rounded-xl border border-soft-g bg-[var(--card-solid)] text-primary-g text-xs focus:outline-none focus:border-accent-green"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="upload-title" class="block text-xs font-bold text-secondary-g mb-1">Tiêu đề bức ảnh *</label>
+              <input
+                type="text"
+                id="upload-title"
+                required
+                placeholder="Ví dụ: Nắng sớm qua ô cửa gỗ"
+                class="w-full px-3.5 py-2 rounded-xl border border-soft-g bg-subtle-g text-primary-g text-xs font-medium focus:outline-none focus:border-accent-green"
+              />
+            </div>
+            <div>
+              <label for="upload-category" class="block text-xs font-bold text-secondary-g mb-1">Chủ đề album</label>
+              <select
+                id="upload-category"
+                class="w-full px-3.5 py-2 rounded-xl border border-soft-g bg-subtle-g text-primary-g text-xs font-semibold focus:outline-none focus:border-accent-green"
+              >
+                <option value="Phố phường">Phố phường</option>
+                <option value="Thiên nhiên">Thiên nhiên</option>
+                <option value="Ánh sáng">Ánh sáng</option>
+                <option value="Đời thường">Đời thường</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="upload-location" class="block text-xs font-bold text-secondary-g mb-1">Địa điểm chụp</label>
+              <input
+                type="text"
+                id="upload-location"
+                placeholder="Ví dụ: Đà Lạt, Việt Nam"
+                class="w-full px-3.5 py-2 rounded-xl border border-soft-g bg-subtle-g text-primary-g text-xs font-medium focus:outline-none focus:border-accent-green"
+              />
+            </div>
+            <div>
+              <label for="upload-camera" class="block text-xs font-bold text-secondary-g mb-1">Máy ảnh</label>
+              <input
+                type="text"
+                id="upload-camera"
+                placeholder="Fujifilm X-T5"
+                class="w-full px-3.5 py-2 rounded-xl border border-soft-g bg-subtle-g text-primary-g text-xs font-mono-code focus:outline-none focus:border-accent-green"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div>
+              <label for="upload-lens" class="block text-[11px] font-bold text-secondary-g mb-1">Ống kính</label>
+              <input type="text" id="upload-lens" placeholder="35mm" class="w-full px-2.5 py-1.5 rounded-xl border border-soft-g bg-subtle-g text-primary-g text-xs font-mono-code focus:outline-none focus:border-accent-green" />
+            </div>
+            <div>
+              <label for="upload-aperture" class="block text-[11px] font-bold text-secondary-g mb-1">Khẩu độ</label>
+              <input type="text" id="upload-aperture" placeholder="f/2.0" class="w-full px-2.5 py-1.5 rounded-xl border border-soft-g bg-subtle-g text-primary-g text-xs font-mono-code focus:outline-none focus:border-accent-green" />
+            </div>
+            <div>
+              <label for="upload-shutter" class="block text-[11px] font-bold text-secondary-g mb-1">Tốc độ</label>
+              <input type="text" id="upload-shutter" placeholder="1/500s" class="w-full px-2.5 py-1.5 rounded-xl border border-soft-g bg-subtle-g text-primary-g text-xs font-mono-code focus:outline-none focus:border-accent-green" />
+            </div>
+            <div>
+              <label for="upload-iso" class="block text-[11px] font-bold text-secondary-g mb-1">ISO</label>
+              <input type="text" id="upload-iso" placeholder="ISO 200" class="w-full px-2.5 py-1.5 rounded-xl border border-soft-g bg-subtle-g text-primary-g text-xs font-mono-code focus:outline-none focus:border-accent-green" />
+            </div>
+          </div>
+
+          <div>
+            <label for="upload-story" class="block text-xs font-bold text-secondary-g mb-1">Câu chuyện ngắn sau bức ảnh</label>
+            <textarea
+              id="upload-story"
+              rows="3"
+              placeholder="Khoảnh khắc ấy ánh nắng chiếu nghiêng qua tán lá, tôi vội đưa máy lên..."
+              class="w-full px-3.5 py-2.5 rounded-xl border border-soft-g bg-subtle-g text-primary-g text-xs font-medium leading-relaxed focus:outline-none focus:border-accent-green"
+            ></textarea>
+          </div>
+        </form>
+      </div>
+
+      <!-- Footer ghim cố định giúp thao tác cực tiện trên điện thoại -->
+      <div class="shrink-0 px-5 sm:px-7 py-3.5 sm:py-4 border-t border-soft-g bg-subtle-g/70 flex items-center justify-end gap-2.5 font-ui-ghibli">
+        <button
+          type="button"
+          onclick="closeUploadModal()"
+          class="px-4 py-2 rounded-full border border-soft-g bg-[var(--card-solid)] text-secondary-g hover:text-primary-g text-xs font-bold transition-colors"
+        >
+          Hủy bỏ
+        </button>
+        <button
+          type="submit"
+          form="upload-photo-form"
+          class="px-5 py-2 rounded-full bg-[var(--accent-green)] text-white text-xs font-bold shadow-sm hover:opacity-90 active:scale-95 transition-all inline-flex items-center gap-1.5"
+        >
+          <span>✨</span>
+          <span>Lưu vào Góc ảnh</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

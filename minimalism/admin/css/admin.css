@@ -1,0 +1,352 @@
+/* =========================================================================
+   MINIMALISM ADMIN CMS STYLESHEET
+   Reuses ../css/tokens.css & ../css/base.css for cohesive paper aesthetics
+   ========================================================================= */
+
+.admin-layout {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+}
+
+/* Sidebar Navigation */
+.admin-sidebar {
+  width: 248px;
+  flex-shrink: 0;
+  background-color: var(--bg-elevated);
+  border-right: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 65;
+  transform: translateX(-100%);
+  transition: transform 0.28s var(--ease-spring), background-color var(--duration-theme) ease;
+}
+
+.admin-sidebar.is-open {
+  transform: translateX(0);
+}
+
+@media (min-width: 1024px) {
+  .admin-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    transform: none;
+  }
+}
+
+.admin-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 16, 14, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 62;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease;
+}
+
+.admin-sidebar-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.admin-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.admin-nav-link:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-subtle);
+}
+
+.admin-nav-link.is-active {
+  color: var(--accent-color);
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+/* Top Utility Bar */
+.admin-topbar {
+  height: 58px;
+  border-bottom: 1px solid var(--border-hairline);
+  background-color: var(--bg-paper);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  transition: background-color var(--duration-theme) ease;
+}
+
+/* Cards, Inputs & Buttons */
+.admin-card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  box-shadow: var(--card-shadow);
+  transition: background-color var(--duration-base) ease, border-color var(--duration-base) ease;
+}
+
+.admin-input,
+.admin-select,
+.admin-textarea {
+  width: 100%;
+  background-color: var(--bg-paper);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8125rem;
+  padding: 0.5rem 0.75rem;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.admin-input:focus,
+.admin-select:focus,
+.admin-textarea:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+.admin-btn-primary {
+  background-color: var(--accent-color);
+  color: var(--accent-on);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.5rem 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.14s ease;
+}
+
+.admin-btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.admin-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.admin-btn-secondary {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.48rem 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.admin-btn-secondary:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-subtle);
+}
+
+/* Status Badges */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: 3px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  border: 1px solid var(--border-hairline);
+}
+
+.status-pill.is-published {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-color);
+}
+
+.status-pill.is-draft {
+  background-color: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+/* Theme Segmented Control */
+.theme-btn {
+  color: var(--text-secondary);
+  background-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.theme-btn.is-active {
+  background-color: var(--bg-paper);
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(28, 24, 18, 0.12);
+}
+
+/* =========================================================================
+   EDITORIAL BLOCK EDITOR
+   ========================================================================= */
+.editor-workspace {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 1280px) {
+  .editor-workspace.has-inspector {
+    grid-template-columns: minmax(0, 1fr) 310px;
+  }
+}
+
+.editor-split-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .editor-split-grid.is-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.block-card {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--border-strong);
+  border-radius: 5px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.block-card:focus-within {
+  border-color: var(--border-strong);
+  border-left-color: var(--accent-color);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.block-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  background-color: var(--bg-subtle);
+  border-bottom: 1px solid var(--border-hairline);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.7rem;
+}
+
+.block-icon-btn {
+  padding: 0.25rem 0.4rem;
+  border-radius: 3px;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.block-icon-btn:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-elevated);
+  border-color: var(--border-hairline);
+}
+
+.block-icon-btn.is-active {
+  color: var(--accent-color);
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.editor-preview-sheet {
+  background-color: var(--bg-paper);
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  padding: 1.75rem 1.5rem;
+  box-shadow: var(--vignette-shadow);
+}
+
+@media (min-width: 640px) {
+  .editor-preview-sheet {
+    padding: 2.25rem 2.5rem;
+  }
+}
+
+/* Modals (Media Inspector, Upload, Picker) */
+.admin-modal-shell {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.admin-modal-shell.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  opacity: 1;
+  transition: opacity 0.24s var(--ease-spring), visibility 0s linear 0s;
+}
+
+.admin-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 16, 14, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.admin-modal-window {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-height: 90vh;
+  max-height: 90dvh;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.32);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.admin-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.admin-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.admin-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-hairline);
+  border-radius: 9999px;
+}

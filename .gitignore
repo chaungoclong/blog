@@ -1,0 +1,31 @@
+# Local agent skills & tooling
+.agents/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Dependencies, caches & builds
+node_modules/
+__pycache__/
+*.pyc
+dist/
+build/
+
+# Environment & logs
+.env
+.env.*
+*.log
+
+# Local database files
+*.sqlite
+*.sqlite3
+*.db

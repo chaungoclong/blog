@@ -1,0 +1,320 @@
+/* =========================================================================
+   MINIMALISM BASE & BOOKISH EDITORIAL TYPOGRAPHY
+   ========================================================================= */
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--text-primary);
+  font-family: 'Newsreader', 'Lora', Georgia, Cambria, "Times New Roman", serif;
+  transition: background-color var(--duration-theme) ease, color var(--duration-theme) ease;
+  box-shadow: var(--vignette-shadow);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Lớp phủ vân sợi giấy cổ siêu nhẹ */
+.paper-grain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: var(--z-grain);
+  opacity: 0.036;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Font Utilities */
+.font-serif-book {
+  font-family: 'Newsreader', 'Lora', Georgia, Cambria, "Times New Roman", serif;
+}
+
+.font-sans-ui {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Semantic Text & Surface Helpers */
+.text-primary-book { color: var(--text-primary); }
+.text-secondary-book { color: var(--text-secondary); }
+.text-muted-book { color: var(--text-muted); }
+.text-accent-book { color: var(--accent-color); }
+
+.border-hairline {
+  border-color: var(--border-hairline);
+  transition: border-color var(--duration-base) ease;
+}
+
+.bg-subtle-book {
+  background-color: var(--bg-subtle);
+  transition: background-color var(--duration-base) ease;
+}
+
+.bg-elevated-book {
+  background-color: var(--bg-elevated);
+  transition: background-color var(--duration-base) ease;
+}
+
+/* Accessibility & Keyboard Focus */
+:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.55rem 1rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  box-shadow: var(--card-shadow-hover);
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* =========================================================================
+   PROSE BOOK TYPOGRAPHY
+   ========================================================================= */
+.drop-cap::first-letter {
+  float: left;
+  font-family: 'Newsreader', 'Lora', Georgia, serif;
+  font-size: 3.3rem;
+  line-height: 0.8;
+  padding-top: 0.2rem;
+  padding-right: 0.6rem;
+  padding-bottom: 0.08rem;
+  font-weight: 500;
+  color: var(--accent-color);
+}
+
+@media (min-width: 640px) {
+  .drop-cap::first-letter {
+    font-size: 3.65rem;
+    padding-right: 0.65rem;
+  }
+}
+
+.prose-book p {
+  font-size: 1.06rem;
+  line-height: 1.82;
+  margin-bottom: 1.45rem;
+  letter-spacing: -0.002em;
+}
+
+@media (min-width: 640px) {
+  .prose-book p {
+    font-size: 1.15rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.prose-book h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-top: 2.3rem;
+  margin-bottom: 0.95rem;
+  letter-spacing: -0.012em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  .prose-book h2 {
+    font-size: 1.48rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+  }
+}
+
+.prose-book h3 {
+  font-size: 1.16rem;
+  font-weight: 600;
+  margin-top: 1.85rem;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  .prose-book h3 {
+    font-size: 1.22rem;
+    margin-top: 2rem;
+  }
+}
+
+.prose-book blockquote {
+  border-left: 2px solid var(--accent-color);
+  padding-left: 1.25rem;
+  margin: 1.85rem 0;
+  font-style: italic;
+  color: var(--text-secondary);
+  font-size: 1.08rem;
+  line-height: 1.78;
+}
+
+@media (min-width: 640px) {
+  .prose-book blockquote {
+    padding-left: 1.35rem;
+    margin: 2rem 0;
+    font-size: 1.16rem;
+  }
+}
+
+.prose-book code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.84em;
+  padding: 0.1rem 0.38rem;
+  border-radius: 4px;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  color: var(--accent-color);
+}
+
+/* Code Blocks */
+.code-wrapper {
+  background-color: var(--code-bg);
+  border: 1px solid var(--border-hairline);
+  border-radius: 6px;
+  margin: 1.8rem 0;
+  overflow: hidden;
+  transition: background-color var(--duration-base) ease, border-color var(--duration-base) ease;
+}
+
+.code-header {
+  background-color: var(--code-header-bg);
+  border-bottom: 1px solid var(--border-hairline);
+  padding: 0.45rem 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  transition: background-color var(--duration-base) ease, border-color var(--duration-base) ease;
+}
+
+.code-wrapper pre {
+  margin: 0;
+  padding: 1rem 1.15rem;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.8rem;
+  line-height: 1.68;
+  overflow-x: auto;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+}
+
+@media (min-width: 640px) {
+  .code-wrapper pre {
+    padding: 1.05rem 1.25rem;
+    font-size: 0.83rem;
+  }
+}
+
+.code-wrapper pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* Syntax Highlighting */
+.tok-kw { color: var(--syn-keyword); font-weight: 500; }
+.tok-str { color: var(--syn-string); }
+.tok-fn { color: var(--syn-func); font-weight: 500; }
+.tok-cm { color: var(--syn-comment); font-style: italic; }
+.tok-tp { color: var(--syn-type); }
+.tok-num { color: var(--syn-number); }
+
+/* Book Figures */
+.book-figure {
+  margin: 2rem 0;
+}
+
+.book-figure-frame {
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-subtle);
+  padding: 0.45rem;
+  border-radius: 4px;
+  transition: border-color var(--duration-base) ease, background-color var(--duration-base) ease;
+}
+
+.book-figure img {
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: 2px;
+  display: block;
+  filter: var(--img-filter);
+}
+
+.book-figcaption {
+  margin-top: 0.65rem;
+  text-align: center;
+  font-family: 'Newsreader', 'Lora', serif;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Họa tiết ngắt đoạn kiểu sách in */
+.book-ornament {
+  text-align: center;
+  color: var(--accent-color);
+  opacity: 0.78;
+  letter-spacing: 0.45em;
+  font-size: 0.95rem;
+  margin: 2.15rem 0;
+  user-select: none;
+}
+
+/* Chuyển trang nhẹ nhàng */
+.fade-in {
+  animation: fadeIn var(--duration-base) var(--ease-spring) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

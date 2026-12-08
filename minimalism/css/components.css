@@ -1,0 +1,427 @@
+/* =========================================================================
+   MINIMALISM COMPONENTS: HEADER, READING BAR, GALLERY, LIGHTBOX, UPLOAD MODAL
+   ========================================================================= */
+
+/* 1. Thanh tiến trình đọc sách mảnh trên đầu trang bài viết */
+.reading-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background-color: var(--accent-color);
+  z-index: var(--z-progress);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+html[data-view="post"] .reading-progress-bar {
+  opacity: 1;
+}
+
+/* 2. Điều hướng & Bộ chuyển chế độ giấy */
+.nav-item {
+  position: relative;
+  color: var(--text-secondary);
+  font-weight: 400;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-item:hover {
+  color: var(--text-primary);
+}
+
+.nav-item.is-active {
+  color: var(--text-primary);
+  font-weight: 500;
+  border-bottom-color: var(--accent-color);
+}
+
+.theme-btn {
+  color: var(--text-secondary);
+  background-color: transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.theme-btn:hover {
+  color: var(--text-primary);
+}
+
+.theme-btn.is-active {
+  background-color: var(--bg-paper);
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px rgba(28, 24, 18, 0.12);
+}
+
+/* 3. Liên kết bài viết */
+.post-link .post-title {
+  transition: color 0.2s ease;
+}
+
+.post-link:hover .post-title {
+  color: var(--accent-color);
+}
+
+.post-link .post-arrow {
+  display: inline-block;
+  transition: transform 0.22s var(--ease-spring), color 0.2s ease;
+}
+
+.post-link:hover .post-arrow {
+  transform: translateX(3px);
+  color: var(--accent-color);
+}
+
+/* 4. Thẻ ảnh thu gọn (Home Strip — Khung ảnh lưu trữ) */
+.mini-print {
+  position: relative;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 0.45rem 0.45rem 0.75rem 0.45rem;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s var(--ease-spring),
+              border-color 0.25s ease,
+              box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.mini-print:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: var(--card-shadow-hover);
+}
+
+/* 5. Góc ảnh Masonry kiểu bản in trưng bày (Archival Exhibition Plates) */
+.gallery-masonry {
+  column-count: 1;
+  column-gap: 1.4rem;
+}
+
+@media (min-width: 640px) {
+  .gallery-masonry {
+    column-count: 2;
+    column-gap: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .gallery-masonry {
+    column-count: 3;
+    column-gap: 1.65rem;
+  }
+}
+
+.gallery-plate {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  margin-bottom: 1.5rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  border-radius: 4px;
+  padding: 0.65rem 0.65rem 0.9rem 0.65rem;
+  box-shadow: var(--card-shadow);
+  transition: transform 0.32s var(--ease-spring),
+              box-shadow 0.32s ease,
+              border-color 0.25s ease;
+  cursor: pointer;
+}
+
+.gallery-plate:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-strong);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.gallery-photo-wrap {
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--bg-subtle);
+  position: relative;
+}
+
+.gallery-photo-wrap img {
+  width: 100%;
+  height: auto;
+  min-height: 150px;
+  max-height: 440px;
+  object-fit: cover;
+  display: block;
+  filter: var(--img-filter);
+  transition: transform 0.55s var(--ease-spring), filter 0.35s ease;
+}
+
+.gallery-plate:hover .gallery-photo-wrap img {
+  transform: scale(1.03);
+}
+
+.photo-badge {
+  background-color: var(--badge-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* 6. Nút bấm & Bộ lọc tối giản */
+.minimal-cta {
+  background-color: var(--accent-color);
+  color: var(--accent-on);
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, transform 0.18s ease, opacity 0.2s ease;
+}
+
+.minimal-cta:hover {
+  background-color: var(--accent-hover);
+}
+
+.minimal-cta:active {
+  transform: scale(0.97);
+}
+
+.filter-pill {
+  border: 1px solid var(--border-hairline);
+  background-color: transparent;
+  color: var(--text-secondary);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-pill:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.filter-pill.is-active {
+  border-color: var(--accent-border);
+  background-color: var(--accent-soft);
+  color: var(--accent-color);
+}
+
+/* 7. Popup & Animation macOS Quick Look / Sequoia Spring */
+.minimal-modal-shell {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s linear 0.24s;
+}
+
+.minimal-modal-shell.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  transition: visibility 0s linear 0s;
+}
+
+.minimal-modal-shell.is-closing {
+  visibility: visible;
+  pointer-events: none;
+  transition: visibility 0s linear 0.24s;
+}
+
+.minimal-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 16, 14, 0.76);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  will-change: opacity;
+  transition: opacity 0.22s var(--ease-exit);
+}
+
+.minimal-modal-shell.is-open .minimal-modal-backdrop {
+  opacity: 1;
+  transition: opacity 0.32s var(--ease-spring);
+}
+
+.minimal-modal-shell.is-closing .minimal-modal-backdrop {
+  opacity: 0;
+  transition: opacity 0.22s var(--ease-exit);
+}
+
+.macos-window {
+  position: relative;
+  z-index: 10;
+  opacity: 0;
+  transform: translate3d(var(--from-x, 0px), var(--from-y, 16px), 0) scale(0.92);
+  will-change: transform, opacity;
+  transition: transform 0.22s var(--ease-exit),
+              opacity 0.18s ease-in;
+}
+
+.minimal-modal-shell.is-open .macos-window {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 0.36s var(--ease-spring),
+              opacity 0.28s var(--ease-spring);
+}
+
+.minimal-modal-shell.is-closing .macos-window {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(0.94);
+  transition: transform 0.22s var(--ease-exit),
+              opacity 0.18s ease-in;
+}
+
+/* Kích thước đa thiết bị chuẩn dvh */
+.lightbox-window-sizing {
+  height: 92vh;
+  height: 92dvh;
+  max-height: 92vh;
+  max-height: 92dvh;
+}
+
+.lightbox-stage-sizing {
+  height: 38vh;
+  height: 38dvh;
+  min-height: 210px;
+  max-height: 330px;
+}
+
+@media (min-width: 640px) {
+  .lightbox-stage-sizing {
+    height: 44vh;
+    height: 44dvh;
+    max-height: 420px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .lightbox-window-sizing {
+    height: 84vh;
+    height: 84dvh;
+    max-height: 780px;
+  }
+
+  .lightbox-stage-sizing {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    flex: 1 1 0%;
+  }
+}
+
+.upload-window-sizing {
+  max-height: 90vh;
+  max-height: 90dvh;
+}
+
+/* Sân khấu trưng bày ảnh tối ấm */
+.lightbox-stage {
+  background: radial-gradient(circle at center, #23201D 0%, #12100E 100%);
+  touch-action: pan-y;
+}
+
+#lb-img {
+  will-change: transform, opacity;
+  transition: transform 0.24s var(--ease-spring),
+              opacity 0.24s var(--ease-spring);
+}
+
+.lightbox-nav-btn {
+  background: rgba(250, 246, 238, 0.14);
+  border: 1px solid rgba(250, 246, 238, 0.22);
+  color: #F6F1E7;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.lightbox-nav-btn:hover {
+  background: rgba(250, 246, 238, 0.24);
+  border-color: rgba(250, 246, 238, 0.44);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.lightbox-nav-btn:active {
+  transform: translateY(-50%) scale(0.95);
+}
+
+/* Thanh cuộn tinh tế bên trong modal */
+.minimal-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+.minimal-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.minimal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.minimal-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-hairline);
+  border-radius: 9999px;
+}
+
+.minimal-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-secondary);
+}
+
+/* Trạng thái thả tim & kéo thả file */
+.like-btn-active {
+  background-color: var(--accent-soft) !important;
+  border-color: var(--accent-border) !important;
+  color: var(--accent-color) !important;
+}
+
+.drop-zone-active {
+  border-color: var(--accent-color) !important;
+  background-color: var(--accent-soft) !important;
+}
+
+/* 8. Con dấu mực triện sách cổ tương tác ở Footer */
+.colophon-seal {
+  cursor: pointer;
+  color: var(--accent-color);
+  border: 1px solid var(--accent-border);
+  background-color: var(--accent-soft);
+  transition: transform 0.2s var(--ease-spring), background-color 0.2s ease;
+}
+
+.colophon-seal:hover {
+  background-color: var(--bg-subtle);
+}
+
+.colophon-seal.seal-pressed {
+  animation: sealPress 0.42s var(--ease-spring);
+}
+
+@keyframes sealPress {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.86) rotate(-4deg); }
+  75% { transform: scale(1.06) rotate(2deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* 9. Tôn trọng cài đặt giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in,
+  .colophon-seal.seal-pressed {
+    animation: none !important;
+  }
+
+  .macos-window,
+  .minimal-modal-shell.is-open .macos-window,
+  .minimal-modal-shell.is-closing .macos-window,
+  .minimal-modal-backdrop,
+  #lb-img,
+  .gallery-plate,
+  .gallery-photo-wrap img,
+  .mini-print,
+  .post-link .post-arrow {
+    transition-duration: 0.08s !important;
+    transform: none !important;
+  }
+}

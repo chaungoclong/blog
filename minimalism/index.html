@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="antique">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ghi Chép Bên Hiên — Blog Giấy Cổ Tối Giản</title>
+
+  <!-- Áp dụng chế độ màu giấy đồng bộ TRƯỚC khi trình duyệt vẽ để chống nhấp nháy (FOUC) -->
+  <script>
+    (function () {
+      try {
+        var saved =
+          localStorage.getItem('minimalism-blog-theme') ||
+          localStorage.getItem('bookish-antique-theme');
+        if (saved === 'antique' || saved === 'ivory' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+      document.documentElement.classList.add('no-theme-transition');
+    })();
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Newsreader, Lora (Serif sách in), Inter (UI), JetBrains Mono (Code & EXIF) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Hệ thống CSS tách lớp của phong cách Minimalism -->
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-900/15">
+  <!-- Liên kết bỏ qua điều hướng cho bàn phím & trình đọc màn hình -->
+  <a href="#app-content" class="skip-link">Chuyển tới nội dung chính</a>
+
+  <!-- Thanh tiến trình đọc sách mảnh trên đầu trang bài viết -->
+  <div id="reading-progress" class="reading-progress-bar" aria-hidden="true"></div>
+
+  <!-- Lớp phủ vân sợi giấy cổ -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Khung chứa chính: 680px chuẩn sách in khi đọc, mở rộng 1040px ở Góc ảnh -->
+  <div
+    id="main-container"
+    class="w-full max-w-[680px] mx-auto px-5 sm:px-8 pt-7 sm:pt-12 pb-16 flex-grow flex flex-col relative z-10 transition-[max-width] duration-500 ease-out"
+  >
+    <!-- HEADER TỐI GIẢN ĐA THIẾT BỊ -->
+    <header class="pb-6 sm:pb-7 border-b border-hairline">
+      <div class="flex flex-col gap-4 sm:gap-5">
+        <!-- Hàng 1: Tên Blog & Bộ chuyển 3 tông màu giấy -->
+        <div class="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <a
+            href="#home"
+            onclick="navigateTo('home'); return false;"
+            class="group inline-flex items-center gap-2.5 min-w-0 self-start"
+          >
+            <span
+              class="w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-[4px] border border-hairline bg-subtle-book flex items-center justify-center text-accent-book transition-colors group-hover:border-[var(--accent-border)]"
+              aria-hidden="true"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </span>
+            <span id="site-brand-title" class="font-serif-book text-[22px] sm:text-[26px] font-medium italic tracking-tight text-primary-book group-hover:text-accent-book transition-colors whitespace-nowrap">
+              Ghi chép bên hiên
+            </span>
+          </a>
+
+          <!-- Bộ chuyển 3 tông màu giấy (Giấy cổ / Giấy ngà / Đêm) -->
+          <div
+            class="grid grid-cols-3 w-full sm:inline-flex sm:w-auto items-center gap-0.5 p-0.5 rounded-full border border-hairline bg-subtle-book font-sans-ui text-[11px]"
+            role="group"
+            aria-label="Chế độ màu giấy đọc sách"
+          >
+            <button
+              type="button"
+              onclick="setTheme('antique')"
+              id="btn-antique"
+              aria-pressed="true"
+              class="theme-btn whitespace-nowrap justify-center px-2 py-1 sm:py-0.5 rounded-full flex items-center gap-1.5 font-medium"
+              title="Giấy cổ (Antique Parchment)"
+            >
+              <span class="w-2 h-2 rounded-full bg-[#EFE6D5] border border-[#8B3A2B]/60 inline-block shrink-0" aria-hidden="true"></span>
+              <span>Giấy cổ</span>
+            </button>
+            <button
+              type="button"
+              onclick="setTheme('ivory')"
+              id="btn-ivory"
+              aria-pressed="false"
+              class="theme-btn whitespace-nowrap justify-center px-2 py-1 sm:py-0.5 rounded-full flex items-center gap-1.5 font-medium"
+              title="Giấy ngà (Ivory Paper)"
+            >
+              <span class="w-2 h-2 rounded-full bg-[#FAF9F6] border border-stone-500 inline-block shrink-0" aria-hidden="true"></span>
+              <span>Giấy ngà</span>
+            </button>
+            <button
+              type="button"
+              onclick="setTheme('dark')"
+              id="btn-dark"
+              aria-pressed="false"
+              class="theme-btn whitespace-nowrap justify-center px-2 py-1 sm:py-0.5 rounded-full flex items-center gap-1.5 font-medium"
+              title="Đọc đêm ánh đèn dầu"
+            >
+              <span class="w-2 h-2 rounded-full bg-[#181715] border border-stone-400 inline-block shrink-0" aria-hidden="true"></span>
+              <span>Đêm</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hàng 2: Điều hướng 4 mục gọn gàng trên 1 hàng từ 320px -->
+        <nav
+          id="blog-main-nav"
+          class="font-sans-ui text-[13px] flex flex-nowrap items-center justify-between sm:justify-start gap-2 sm:gap-6 overflow-x-auto no-scrollbar -mx-1 px-1 py-0.5"
+          aria-label="Điều hướng chính"
+        >
+          <a
+            href="#home"
+            id="nav-home"
+            onclick="navigateTo('home'); return false;"
+            class="nav-item whitespace-nowrap shrink-0 pb-1"
+          >
+            Bài viết
+          </a>
+          <a
+            href="#photos"
+            id="nav-photos"
+            onclick="navigateTo('photos'); return false;"
+            class="nav-item whitespace-nowrap shrink-0 pb-1 inline-flex items-center gap-1.5"
+          >
+            <svg class="hidden min-[360px]:inline-block w-3.5 h-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+              <circle cx="12" cy="13" r="4"></circle>
+            </svg>
+            <span>Góc ảnh</span>
+          </a>
+          <a
+            href="#archive"
+            id="nav-archive"
+            onclick="navigateTo('archive'); return false;"
+            class="nav-item whitespace-nowrap shrink-0 pb-1"
+          >
+            Lưu trữ
+          </a>
+          <a
+            href="#about"
+            id="nav-about"
+            onclick="navigateTo('about'); return false;"
+            class="nav-item whitespace-nowrap shrink-0 pb-1"
+          >
+            Giới thiệu
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- KHU VỰC NỘI DUNG CHÍNH -->
+    <main id="app-content" tabindex="-1" class="flex-grow pt-8 sm:pt-10 focus:outline-none"></main>
+
+    <!-- FOOTER MẢNH, CỔ ĐIỂN KÈM TRIỆN MỰC TƯƠNG TÁC -->
+    <footer class="mt-20 pt-8 border-t border-hairline font-sans-ui text-xs text-secondary-book flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <p id="site-copyright">© 2026 Ghi chép bên hiên · In trên nền giấy ấm.</p>
+        <p class="mt-1 text-[11px] text-muted-book">Chạm vào dấu triện ❦ bên cạnh để xem ghi chú xuất bản.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4">
+        <button
+          type="button"
+          onclick="pressColophonSeal(this)"
+          class="colophon-seal w-7 h-7 rounded-[4px] inline-flex items-center justify-center font-serif-book text-sm select-none"
+          title="Dấu triện xuất bản (Colophon)"
+          aria-label="Xem ghi chú xuất bản"
+        >
+          ❦
+        </button>
+
+        <a
+          href="#rss"
+          onclick="copyTextToClipboard(window.location.href.split('#')[0] + 'rss.xml', 'Đã sao chép liên kết RSS Feed'); return false;"
+          class="hover:text-primary-book underline underline-offset-4 decoration-stone-500/40 transition-colors"
+        >
+          RSS
+        </a>
+        <a
+          href="#email"
+          onclick="copyTextToClipboard(getSiteSettings().general.email, 'Đã sao chép hộp thư: ' + getSiteSettings().general.email); return false;"
+          class="hover:text-primary-book underline underline-offset-4 decoration-stone-500/40 transition-colors"
+        >
+          Thư tín
+        </a>
+        <a
+          href="./admin/index.html"
+          class="hover:text-accent-book underline underline-offset-4 decoration-stone-500/40 transition-colors"
+        >
+          Quản trị
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- THÔNG BÁO TOAST -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-4 sm:bottom-6 sm:right-7 z-[85] max-w-[calc(100vw-2rem)] font-sans-ui text-xs px-4 py-2.5 rounded border border-hairline bg-[var(--bg-elevated)] text-primary-book shadow-md opacity-0 translate-y-2 pointer-events-none transition-all duration-300"
+  ></div>
+
+  <!-- =========================================================================
+       LIGHTBOX XEM ẢNH PHÓNG TO (MACOS QUICK LOOK SPRING + ĐA THIẾT BỊ)
+       ========================================================================= -->
+  <div
+    id="photo-lightbox"
+    class="minimal-modal-shell z-[70] p-2.5 sm:p-5 lg:p-8"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label="Xem ảnh phóng to"
+  >
+    <div class="minimal-modal-backdrop" onclick="closeLightbox()" aria-hidden="true"></div>
+
+    <div
+      id="photo-lightbox-window"
+      class="macos-window lightbox-window-sizing w-full max-w-[1160px] flex flex-col lg:flex-row overflow-hidden rounded-[6px] sm:rounded-[8px] border border-hairline bg-[var(--bg-elevated)] shadow-2xl"
+    >
+      <!-- Nút đóng góc trên phải -->
+      <button
+        type="button"
+        id="lb-close-btn"
+        onclick="closeLightbox()"
+        class="photo-badge absolute top-3 right-3 sm:top-3.5 sm:right-3.5 z-30 w-9 h-9 rounded-full text-secondary-book hover:text-primary-book hover:border-[var(--accent-border)] flex items-center justify-center transition-all hover:scale-105 active:scale-95"
+        title="Đóng (Esc)"
+        aria-label="Đóng hộp xem ảnh"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Sân khấu trưng bày ảnh -->
+      <div
+        id="lb-stage"
+        class="lightbox-stage lightbox-stage-sizing relative shrink-0 min-w-0 flex items-center justify-center p-4 pb-10 sm:p-7 sm:pb-11 lg:p-10 select-none overflow-hidden"
+      >
+        <button
+          type="button"
+          onclick="navigateLightbox(-1)"
+          class="lightbox-nav-btn absolute left-2.5 sm:left-4 lg:left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center"
+          title="Ảnh trước (←)"
+          aria-label="Ảnh trước"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="w-full h-full flex items-center justify-center min-w-0 min-h-0 px-7 sm:px-9 lg:px-10">
+          <img
+            id="lb-img"
+            src=""
+            alt=""
+            class="max-w-full max-h-full w-auto h-auto object-contain rounded-[2px] shadow-[0_18px_46px_rgba(0,0,0,0.5)]"
+          />
+        </div>
+
+        <button
+          type="button"
+          onclick="navigateLightbox(1)"
+          class="lightbox-nav-btn absolute right-2.5 sm:right-4 lg:right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center"
+          title="Ảnh sau (→)"
+          aria-label="Ảnh sau"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <span
+          id="lb-counter"
+          class="tabular-nums absolute bottom-2.5 sm:bottom-3.5 left-1/2 -translate-x-1/2 font-mono-code text-[11px] tracking-wider px-3 py-0.5 sm:py-1 rounded-full bg-black/50 border border-white/15 text-white/90 backdrop-blur-md pointer-events-none"
+        ></span>
+      </div>
+
+      <!-- Bảng thông tin, câu chuyện & EXIF -->
+      <aside class="flex-1 min-h-0 flex flex-col lg:flex-none lg:w-[390px] xl:w-[430px] lg:h-full bg-[var(--bg-elevated)] border-t lg:border-t-0 lg:border-l border-hairline">
+        <div id="lb-scroll-body" class="flex-1 min-h-0 overflow-y-auto minimal-scroll overscroll-contain p-5 sm:p-7 lg:pt-8 lg:pr-12">
+          <div class="font-sans-ui text-xs text-secondary-book flex flex-wrap items-center gap-2 mb-2.5 sm:mb-3 tabular-nums">
+            <span id="lb-category" class="px-2 py-0.5 rounded-sm bg-[var(--accent-soft)] border border-[var(--accent-border)] text-accent-book font-medium"></span>
+            <span class="opacity-45" aria-hidden="true">·</span>
+            <span id="lb-date"></span>
+          </div>
+
+          <h3 id="lb-title" class="font-serif-book text-[22px] sm:text-[26px] font-semibold text-primary-book leading-snug mb-2"></h3>
+
+          <div class="font-sans-ui text-xs text-secondary-book inline-flex items-center gap-1.5 mb-4 sm:mb-5">
+            <svg class="w-3.5 h-3.5 text-accent-book shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span id="lb-location"></span>
+          </div>
+
+          <p id="lb-story" class="font-serif-book text-[15.5px] sm:text-[16px] leading-[1.78] text-secondary-book italic mb-6 sm:mb-7"></p>
+
+          <div class="pt-5 border-t border-hairline pb-2">
+            <div class="font-sans-ui text-[11px] font-semibold uppercase tracking-widest text-secondary-book mb-4 flex items-center gap-2">
+              <svg class="w-3.5 h-3.5 text-accent-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+              <span>Thông số kỹ thuật (EXIF)</span>
+            </div>
+            <dl id="lb-exif-grid" class="grid grid-cols-2 gap-x-5 gap-y-3.5"></dl>
+          </div>
+        </div>
+
+        <!-- Thanh thao tác ghim đáy -->
+        <div class="shrink-0 px-5 sm:px-7 py-3.5 sm:py-4 border-t border-hairline bg-subtle-book flex flex-wrap items-center justify-between gap-2.5 font-sans-ui text-xs font-medium">
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              id="lb-like-btn"
+              aria-pressed="false"
+              onclick="toggleLikeCurrentPhoto()"
+              class="px-3.5 py-2 rounded border border-hairline bg-[var(--bg-elevated)] text-primary-book hover:border-[var(--accent-border)] transition-all inline-flex items-center gap-1.5 tabular-nums"
+            >
+              <span id="lb-like-icon" class="inline-flex items-center"></span>
+              <span id="lb-like-count">0</span>
+            </button>
+            <button
+              type="button"
+              onclick="shareCurrentPhoto()"
+              class="px-3.5 py-2 rounded border border-hairline bg-[var(--bg-elevated)] text-primary-book hover:border-[var(--border-strong)] hover:text-accent-book transition-all inline-flex items-center gap-1.5"
+            >
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+              </svg>
+              <span>Chia sẻ</span>
+            </button>
+          </div>
+
+          <button
+            type="button"
+            id="lb-delete-btn"
+            onclick="requestDeleteCurrentPhoto()"
+            class="hidden px-3 py-2 rounded border border-hairline bg-[var(--bg-elevated)] text-accent-book hover:border-[var(--accent-border)] transition-all inline-flex items-center gap-1.5"
+            title="Xóa ảnh bạn đã đăng"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+              <path d="M10 11v6"></path>
+              <path d="M14 11v6"></path>
+            </svg>
+            <span id="lb-delete-label">Xóa ảnh</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL "+ ĐĂNG ẢNH MỚI" (HEADER & FOOTER GHIM CỐ ĐỊNH, FORM CUỘN MƯỢT)
+       ========================================================================= -->
+  <div
+    id="upload-modal"
+    class="minimal-modal-shell z-[75] p-3 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-label="Đăng ảnh mới vào Góc ảnh"
+  >
+    <div class="minimal-modal-backdrop" onclick="closeUploadModal()" aria-hidden="true"></div>
+
+    <div
+      id="upload-modal-window"
+      class="macos-window upload-window-sizing w-full max-w-[600px] flex flex-col overflow-hidden rounded-[6px] sm:rounded-[8px] border border-hairline bg-[var(--bg-elevated)] shadow-2xl"
+    >
+      <!-- Header ghim cố định -->
+      <div class="shrink-0 flex items-center justify-between gap-4 px-5 sm:px-7 py-4 sm:py-5 border-b border-hairline bg-[var(--bg-elevated)]">
+        <div class="min-w-0">
+          <h3 class="font-serif-book text-xl sm:text-2xl font-semibold text-primary-book truncate">Đăng bức ảnh mới</h3>
+          <p class="font-sans-ui text-xs text-secondary-book mt-0.5">Lưu giữ một khung hình vào kho lưu trữ ảnh tối giản.</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeUploadModal()"
+          class="shrink-0 w-9 h-9 rounded-full bg-subtle-book border border-hairline text-secondary-book hover:text-accent-book flex items-center justify-center transition-all hover:scale-105 active:scale-95"
+          aria-label="Đóng cửa sổ đăng ảnh"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Thân form cuộn mượt độc lập -->
+      <div class="flex-1 min-h-0 overflow-y-auto minimal-scroll overscroll-contain px-5 sm:px-7 py-5">
+        <form id="upload-photo-form" onsubmit="submitNewPhoto(event)" class="space-y-4 font-sans-ui text-sm">
+          <div>
+            <label for="upload-file-input" class="block text-xs font-medium text-secondary-book mb-1.5">
+              1. Chọn ảnh từ máy tính hoặc dán đường dẫn URL
+            </label>
+            <div
+              id="upload-drop-zone"
+              onclick="document.getElementById('upload-file-input').click()"
+              role="button"
+              tabindex="0"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('upload-file-input').click();}"
+              class="border border-dashed border-[var(--border-strong)] rounded-[4px] p-4 text-center bg-subtle-book cursor-pointer hover:border-[var(--accent-color)] transition-all"
+            >
+              <input
+                type="file"
+                id="upload-file-input"
+                accept="image/*"
+                class="hidden"
+                onchange="handleFileSelect(event)"
+              />
+              <div id="upload-preview-empty" class="py-3 flex flex-col items-center">
+                <svg class="w-7 h-7 text-accent-book mb-2 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <p class="text-xs font-medium text-primary-book">Kéo thả ảnh vào đây hoặc nhấn để chọn tệp</p>
+                <p class="text-[11px] text-secondary-book mt-0.5">Hỗ trợ JPG, PNG, WebP (tự động nén gọn nhẹ)</p>
+              </div>
+              <div id="upload-preview-wrap" class="hidden relative">
+                <img id="upload-preview-img" src="" alt="Xem trước ảnh" class="max-h-48 mx-auto rounded-[2px] object-cover border border-hairline shadow-sm" />
+                <span class="inline-block mt-2 text-[11px] font-medium text-accent-book">Nhấn để đổi ảnh khác</span>
+              </div>
+            </div>
+
+            <div class="mt-2.5 flex items-center gap-2">
+              <label for="upload-url-input" class="text-[11px] font-medium text-secondary-book shrink-0">Hoặc URL:</label>
+              <input
+                type="url"
+                id="upload-url-input"
+                oninput="handleUrlPreview(this.value)"
+                placeholder="https://images.unsplash.com/..."
+                class="w-full px-3 py-1.5 rounded-[4px] border border-hairline bg-[var(--bg-paper)] text-primary-book text-xs focus:outline-none focus:border-[var(--accent-color)]"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="upload-title" class="block text-xs font-medium text-secondary-book mb-1">Tiêu đề bức ảnh *</label>
+              <input
+                type="text"
+                id="upload-title"
+                required
+                placeholder="Ví dụ: Nắng sớm qua ô cửa gỗ"
+                class="w-full px-3 py-2 rounded-[4px] border border-hairline bg-subtle-book text-primary-book text-xs focus:outline-none focus:border-[var(--accent-color)]"
+              />
+            </div>
+            <div>
+              <label for="upload-category" class="block text-xs font-medium text-secondary-book mb-1">Chủ đề album</label>
+              <select
+                id="upload-category"
+                class="w-full px-3 py-2 rounded-[4px] border border-hairline bg-subtle-book text-primary-book text-xs font-medium focus:outline-none focus:border-[var(--accent-color)]"
+              >
+                <option value="Phố phường">Phố phường</option>
+                <option value="Thiên nhiên">Thiên nhiên</option>
+                <option value="Ánh sáng">Ánh sáng</option>
+                <option value="Đời thường">Đời thường</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="upload-location" class="block text-xs font-medium text-secondary-book mb-1">Địa điểm chụp</label>
+              <input
+                type="text"
+                id="upload-location"
+                placeholder="Ví dụ: Đà Lạt, Việt Nam"
+                class="w-full px-3 py-2 rounded-[4px] border border-hairline bg-subtle-book text-primary-book text-xs focus:outline-none focus:border-[var(--accent-color)]"
+              />
+            </div>
+            <div>
+              <label for="upload-camera" class="block text-xs font-medium text-secondary-book mb-1">Máy ảnh</label>
+              <input
+                type="text"
+                id="upload-camera"
+                placeholder="Fujifilm X-T5"
+                class="w-full px-3 py-2 rounded-[4px] border border-hairline bg-subtle-book text-primary-book text-xs font-mono-code focus:outline-none focus:border-[var(--accent-color)]"
+              />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div>
+              <label for="upload-lens" class="block text-[11px] font-medium text-secondary-book mb-1">Ống kính</label>
+              <input type="text" id="upload-lens" placeholder="35mm" class="w-full px-2.5 py-1.5 rounded-[4px] border border-hairline bg-subtle-book text-primary-book text-xs font-mono-code focus:outline-none focus:border-[var(--accent-color)]" />
+            </div>
+            <div>
+              <label for="upload-aperture" class="block text-[11px] font-medium text-secondary-book mb-1">Khẩu độ</label>
+              <input type="text" id="upload-aperture" placeholder="f/2.0" class="w-full px-2.5 py-1.5 rounded-[4px] border border-hairline bg-subtle-book text-primary-book text-xs font-mono-code focus:outline-none focus:border-[var(--accent-color)]" />
+            </div>
+            <div>
+              <label for="upload-shutter" class="block text-[11px] font-medium text-secondary-book mb-1">Tốc độ</label>
+              <input type="text" id="upload-shutter" placeholder="1/500s" class="w-full px-2.5 py-1.5 rounded-[4px] border border-hairline bg-subtle-book text-primary-book text-xs font-mono-code focus:outline-none focus:border-[var(--accent-color)]" />
+            </div>
+            <div>
+              <label for="upload-iso" class="block text-[11px] font-medium text-secondary-book mb-1">ISO</label>
+              <input type="text" id="upload-iso" placeholder="ISO 200" class="w-full px-2.5 py-1.5 rounded-[4px] border border-hairline bg-subtle-book text-primary-book text-xs font-mono-code focus:outline-none focus:border-[var(--accent-color)]" />
+            </div>
+          </div>
+
+          <div>
+            <label for="upload-story" class="block text-xs font-medium text-secondary-book mb-1">Câu chuyện ngắn sau bức ảnh</label>
+            <textarea
+              id="upload-story"
+              rows="3"
+              placeholder="Khoảnh khắc ấy ánh nắng chiếu nghiêng qua hiên gỗ, tôi vội đưa máy lên..."
+              class="w-full px-3 py-2 rounded-[4px] border border-hairline bg-subtle-book text-primary-book text-xs leading-relaxed focus:outline-none focus:border-[var(--accent-color)]"
+            ></textarea>
+          </div>
+        </form>
+      </div>
+
+      <!-- Footer ghim cố định -->
+      <div class="shrink-0 px-5 sm:px-7 py-3.5 sm:py-4 border-t border-hairline bg-subtle-book flex items-center justify-end gap-2.5 font-sans-ui">
+        <button
+          type="button"
+          onclick="closeUploadModal()"
+          class="px-4 py-2 rounded border border-hairline bg-[var(--bg-elevated)] text-secondary-book hover:text-primary-book text-xs font-medium transition-colors"
+        >
+          Hủy bỏ
+        </button>
+        <button
+          type="submit"
+          form="upload-photo-form"
+          class="minimal-cta px-5 py-2 rounded text-xs font-medium shadow-sm inline-flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>Lưu vào Góc ảnh</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts xếp theo thứ tự cổ điển để chạy mượt trên cả file:// và HTTP server -->
+  <script src="./js/cms-bridge.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/gallery.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
